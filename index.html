@@ -1107,6 +1107,20 @@ body:not(.dark-mode) .filter-btn[aria-pressed="true"]{background:var(--accent);b
 body:not(.dark-mode) .filter-count{background:#17191f;color:#fff;box-shadow:0 0 0 2px #f4f5f7}
 body:not(.dark-mode) .filter-empty{color:#69717d}
 @media(prefers-reduced-motion:reduce){.filter-panel{animation:none}}
+/* List Helpers (under Why DemonVerse) */
+.hm-side{display:grid;gap:20px;align-content:start;min-width:0}
+.hp-group{padding:14px 0;border-top:1px solid #292e39}
+.hp-group:first-of-type{border-top:0;padding-top:2px}
+.hp-group h3{margin:0 0 10px;font:700 12px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8992a2}
+.hp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hp-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 11px;border:1px solid #2c2f38;border-radius:999px;background:#1d1e25;color:#f4f5f7;font:600 13px Inter,Arial,sans-serif}
+.hp-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 7px}
+.hp-chip.empty{background:transparent;border-style:dashed;color:#6f7787;font-weight:500}
+.hp-chip.empty::before{background:#4a5261}
+body:not(.dark-mode) .hp-group{border-top-color:#e2e5ea}
+body:not(.dark-mode) .hp-group h3{color:#69717d}
+body:not(.dark-mode) .hp-chip{background:#f4f5f7;border-color:#d3d7df;color:#20242c}
+body:not(.dark-mode) .hp-chip.empty{background:transparent;color:#8992a2}
 </style>
 </head>
 
@@ -1234,7 +1248,7 @@ chooseLanguage: "Choose language",
 switchDark: "Switch to dark mode", switchLight: "Switch to light mode",
 blankSlot: "Blank level slot",
 settings: "Settings", soundVolume: "Sound effects volume", websiteColour: "Website colour",
-home:{ kicker:"DEMONVERSE", headline:"The community-ranked Geometry Dash demon list, built by players and updated every week.", statLevels:"LEVELS", statUpdates:"UPDATES", statUpdatesVal:"Weekly", statComm:"DRIVEN", statCommVal:"Community", explore:"Explore the List", roulette:"Level Roulette", suggest:"Suggest a placement", recent:"Recent Changes", today:"TODAY", placed:"placed at", above:"above", below:"below", removed:"removed from the list", noChanges:"No changes yet.", why:"Why DemonVerse?", w1t:"Community Ran", w1d:"Placements come from the whole community, not just top players, so your opinion counts.", w2t:"Updated Weekly", w2d:"The list updates every week, so there are always new placements to check out.", w3t:"Tested by Players", w3d:"Levels are played and tested by real players to find a fair placement.", w4t:"Level Roulette", w4d:"Challenge yourself with a random level run, then see what you would have gotten." },
+home:{ kicker:"DEMONVERSE", headline:"The community-ranked Geometry Dash demon list, built by players and updated every week.", statLevels:"LEVELS", statUpdates:"UPDATES", statUpdatesVal:"Weekly", statComm:"DRIVEN", statCommVal:"Community", explore:"Explore the List", roulette:"Level Roulette", suggest:"Suggest a placement", recent:"Recent Changes", today:"TODAY", placed:"placed at", above:"above", below:"below", removed:"removed from the list", noChanges:"No changes yet.", why:"Why DemonVerse?", helpersTitle:"List Helpers", helpersMods:"List Moderators", helpersHelpers:"List Helpers", helpersPlace:"Placement Helpers", helpersSupp:"Supporters", helpersEmpty:"Name", w1t:"Community Ran", w1d:"Placements come from the whole community, not just top players, so your opinion counts.", w2t:"Updated Weekly", w2d:"The list updates every week, so there are always new placements to check out.", w3t:"Tested by Players", w3d:"Levels are played and tested by real players to find a fair placement.", w4t:"Level Roulette", w4d:"Challenge yourself with a random level run, then see what you would have gotten." },
 filterTitle:"Filters", filterRatingTitle:"RATING", filterLengthTitle:"LENGTH", filterRated:"Rated Only", filterUnrated:"Unrated Only", lenShort:"Short", lenMedium:"Medium", lenLong:"Long", lenXL:"XL", lenShortTip:"29s and below", lenMediumTip:"30s - 59s", lenLongTip:"1:00 - 1:59", lenXLTip:"2:00 and up", filterEmpty:"No levels match these filters.", faqTitle:"FAQ", bgDefault:"Default", bgUpload:"Upload", bgLabel:"Background",
 rlTitle:"ROULETTE", rlSub:"Select the level range to continue: (Leave empty for all levels)", rlFrom:"Range Start", rlTo:"Range End", rlStart:"START", rlImport:"IMPORT", rlExport:"EXPORT", rlReset:"RESET", rlGet:"GET {p}%", rlLevelN:"LEVEL {n}", rlCompleted:"COMPLETED", rlNext:"NEXT", rlEndBtn:"END", rlGiveUp:"GIVE UP", rlOver:"RUN OVER", rlHighest:"Highest: {p}%", rlNone:"No levels completed", rlNew:"NEW RUN", rlNoLevels:"There are no levels in that range.", rlConfirm:"Reset your roulette progress?", rlBadFile:"That file isn't a valid roulette save.", rlClose:"Close", rlDoneTitle:"LEVELS YOU COMPLETED", rlMissedTitle:"WHAT YOU WOULD'VE GOTTEN",
 faq:[
@@ -1262,7 +1276,7 @@ chooseLanguage: "Выбрать язык",
 switchDark: "Включить тёмную тему", switchLight: "Включить светлую тему",
 blankSlot: "Пустое место уровня",
 settings: "Настройки", soundVolume: "Громкость звуковых эффектов", websiteColour: "Цвет сайта",
-home:{ kicker:"DEMONVERSE", headline:"Сообщественный список демонов Geometry Dash, который ведут игроки и обновляют каждую неделю.", statLevels:"УРОВНЕЙ", statUpdates:"ОБНОВЛЕНИЯ", statUpdatesVal:"Еженедельно", statComm:"ВЕДЁТ", statCommVal:"Сообщество", explore:"Открыть список", roulette:"Рулетка уровней", suggest:"Предложить место", recent:"Последние изменения", today:"СЕГОДНЯ", placed:"добавлен на место", above:"выше", below:"ниже", removed:"удалён из списка", noChanges:"Пока нет изменений.", why:"Почему DemonVerse?", w1t:"Ведёт сообщество", w1d:"Места определяет всё сообщество, а не только топ-игроки, так что ваше мнение важно.", w2t:"Обновляется каждую неделю", w2d:"Список обновляется каждую неделю, так что новые места появляются постоянно.", w3t:"Проверено игроками", w3d:"Уровни проходят и проверяют настоящие игроки, чтобы найти справедливое место.", w4t:"Рулетка уровней", w4d:"Проверьте себя на случайных уровнях и узнайте, что вас ждало дальше." },
+home:{ kicker:"DEMONVERSE", headline:"Сообщественный список демонов Geometry Dash, который ведут игроки и обновляют каждую неделю.", statLevels:"УРОВНЕЙ", statUpdates:"ОБНОВЛЕНИЯ", statUpdatesVal:"Еженедельно", statComm:"ВЕДЁТ", statCommVal:"Сообщество", explore:"Открыть список", roulette:"Рулетка уровней", suggest:"Предложить место", recent:"Последние изменения", today:"СЕГОДНЯ", placed:"добавлен на место", above:"выше", below:"ниже", removed:"удалён из списка", noChanges:"Пока нет изменений.", why:"Почему DemonVerse?", helpersTitle:"Помощники списка", helpersMods:"Модераторы списка", helpersHelpers:"Помощники списка", helpersPlace:"Помощники по местам", helpersSupp:"Сторонники", helpersEmpty:"Имя", w1t:"Ведёт сообщество", w1d:"Места определяет всё сообщество, а не только топ-игроки, так что ваше мнение важно.", w2t:"Обновляется каждую неделю", w2d:"Список обновляется каждую неделю, так что новые места появляются постоянно.", w3t:"Проверено игроками", w3d:"Уровни проходят и проверяют настоящие игроки, чтобы найти справедливое место.", w4t:"Рулетка уровней", w4d:"Проверьте себя на случайных уровнях и узнайте, что вас ждало дальше." },
 filterTitle:"Фильтры", filterRatingTitle:"РЕЙТИНГ", filterLengthTitle:"ДЛИТЕЛЬНОСТЬ", filterRated:"Только с рейтингом", filterUnrated:"Только без рейтинга", lenShort:"Короткие", lenMedium:"Средние", lenLong:"Длинные", lenXL:"XL", lenShortTip:"до 29 с", lenMediumTip:"30–59 с", lenLongTip:"1:00 – 1:59", lenXLTip:"от 2:00", filterEmpty:"Нет уровней, подходящих под эти фильтры.", faqTitle:"FAQ", bgDefault:"По умолчанию", bgUpload:"Загрузить", bgLabel:"Фон",
 rlTitle:"РУЛЕТКА", rlSub:"Выберите диапазон уровней (оставьте пустым для всех уровней)", rlFrom:"Начало диапазона", rlTo:"Конец диапазона", rlStart:"СТАРТ", rlImport:"ИМПОРТ", rlExport:"ЭКСПОРТ", rlReset:"СБРОС", rlGet:"НАБЕРИТЕ {p}%", rlLevelN:"УРОВЕНЬ {n}", rlCompleted:"ПРОЙДЕНО", rlNext:"ДАЛЕЕ", rlEndBtn:"ЗАВЕРШИТЬ", rlGiveUp:"СДАТЬСЯ", rlOver:"ЗАБЕГ ОКОНЧЕН", rlHighest:"Лучший результат: {p}%", rlNone:"Ни один уровень не пройден", rlNew:"НОВЫЙ ЗАБЕГ", rlNoLevels:"В этом диапазоне нет уровней.", rlConfirm:"Сбросить прогресс рулетки?", rlBadFile:"Этот файл не является сохранением рулетки.", rlClose:"Закрыть", rlDoneTitle:"ПРОЙДЕННЫЕ УРОВНИ", rlMissedTitle:"ЧТО ВАС ЖДАЛО ДАЛЬШЕ",
 faq:[
@@ -1290,7 +1304,7 @@ chooseLanguage: "Elegir idioma",
 switchDark: "Activar modo oscuro", switchLight: "Activar modo claro",
 blankSlot: "Espacio de nivel vacío",
 settings: "Ajustes", soundVolume: "Volumen de efectos de sonido", websiteColour: "Color del sitio",
-home:{ kicker:"DEMONVERSE", headline:"La lista comunitaria de demonios de Geometry Dash, hecha por jugadores y actualizada cada semana.", statLevels:"NIVELES", statUpdates:"ACTUALIZACIONES", statUpdatesVal:"Semanal", statComm:"DIRIGIDA", statCommVal:"Comunidad", explore:"Explorar la lista", roulette:"Ruleta de niveles", suggest:"Sugerir una posición", recent:"Cambios recientes", today:"HOY", placed:"colocado en el", above:"encima de", below:"debajo de", removed:"eliminado de la lista", noChanges:"Aún no hay cambios.", why:"¿Por qué DemonVerse?", w1t:"Dirigida por la comunidad", w1d:"Las posiciones vienen de toda la comunidad, no solo de los mejores jugadores, así que tu opinión cuenta.", w2t:"Actualizada cada semana", w2d:"La lista se actualiza cada semana, así que siempre hay posiciones nuevas.", w3t:"Probada por jugadores", w3d:"Jugadores reales juegan y prueban los niveles para encontrar una posición justa.", w4t:"Ruleta de niveles", w4d:"Ponte a prueba con niveles aleatorios y descubre qué habrías conseguido." },
+home:{ kicker:"DEMONVERSE", headline:"La lista comunitaria de demonios de Geometry Dash, hecha por jugadores y actualizada cada semana.", statLevels:"NIVELES", statUpdates:"ACTUALIZACIONES", statUpdatesVal:"Semanal", statComm:"DIRIGIDA", statCommVal:"Comunidad", explore:"Explorar la lista", roulette:"Ruleta de niveles", suggest:"Sugerir una posición", recent:"Cambios recientes", today:"HOY", placed:"colocado en el", above:"encima de", below:"debajo de", removed:"eliminado de la lista", noChanges:"Aún no hay cambios.", why:"¿Por qué DemonVerse?", helpersTitle:"Ayudantes de la lista", helpersMods:"Moderadores de la lista", helpersHelpers:"Ayudantes de la lista", helpersPlace:"Ayudantes de posiciones", helpersSupp:"Colaboradores", helpersEmpty:"Nombre", w1t:"Dirigida por la comunidad", w1d:"Las posiciones vienen de toda la comunidad, no solo de los mejores jugadores, así que tu opinión cuenta.", w2t:"Actualizada cada semana", w2d:"La lista se actualiza cada semana, así que siempre hay posiciones nuevas.", w3t:"Probada por jugadores", w3d:"Jugadores reales juegan y prueban los niveles para encontrar una posición justa.", w4t:"Ruleta de niveles", w4d:"Ponte a prueba con niveles aleatorios y descubre qué habrías conseguido." },
 filterTitle:"Filtros", filterRatingTitle:"CALIFICACIÓN", filterLengthTitle:"DURACIÓN", filterRated:"Solo calificados", filterUnrated:"Solo sin calificar", lenShort:"Corto", lenMedium:"Medio", lenLong:"Largo", lenXL:"XL", lenShortTip:"29 s o menos", lenMediumTip:"30 s – 59 s", lenLongTip:"1:00 – 1:59", lenXLTip:"2:00 o más", filterEmpty:"Ningún nivel coincide con estos filtros.", faqTitle:"FAQ", bgDefault:"Predeterminado", bgUpload:"Subir", bgLabel:"Fondo",
 rlTitle:"RULETA", rlSub:"Selecciona el rango de niveles (déjalo vacío para todos los niveles)", rlFrom:"Inicio del rango", rlTo:"Fin del rango", rlStart:"EMPEZAR", rlImport:"IMPORTAR", rlExport:"EXPORTAR", rlReset:"REINICIAR", rlGet:"CONSIGUE {p}%", rlLevelN:"NIVEL {n}", rlCompleted:"COMPLETADO", rlNext:"SIGUIENTE", rlEndBtn:"TERMINAR", rlGiveUp:"RENDIRSE", rlOver:"PARTIDA TERMINADA", rlHighest:"Mejor resultado: {p}%", rlNone:"Ningún nivel completado", rlNew:"NUEVA PARTIDA", rlNoLevels:"No hay niveles en ese rango.", rlConfirm:"¿Reiniciar tu progreso de la ruleta?", rlBadFile:"Ese archivo no es un guardado de ruleta válido.", rlClose:"Cerrar", rlDoneTitle:"NIVELES COMPLETADOS", rlMissedTitle:"LO QUE HABRÍAS CONSEGUIDO",
 faq:[
@@ -1318,7 +1332,7 @@ chooseLanguage: "Choisir la langue",
 switchDark: "Activer le mode sombre", switchLight: "Activer le mode clair",
 blankSlot: "Emplacement de niveau vide",
 settings: "Paramètres", soundVolume: "Volume des effets sonores", websiteColour: "Couleur du site",
-home:{ kicker:"DEMONVERSE", headline:"La liste communautaire des démons de Geometry Dash, faite par les joueurs et mise à jour chaque semaine.", statLevels:"NIVEAUX", statUpdates:"MISES À JOUR", statUpdatesVal:"Hebdo", statComm:"GÉRÉE", statCommVal:"Communauté", explore:"Explorer la liste", roulette:"Roulette de niveaux", suggest:"Suggérer un placement", recent:"Changements récents", today:"AUJOURD'HUI", placed:"placé en", above:"au-dessus de", below:"en dessous de", removed:"retiré de la liste", noChanges:"Aucun changement pour l'instant.", why:"Pourquoi DemonVerse ?", w1t:"Gérée par la communauté", w1d:"Les placements viennent de toute la communauté, pas seulement des meilleurs joueurs, donc votre avis compte.", w2t:"Mise à jour chaque semaine", w2d:"La liste est mise à jour chaque semaine, il y a donc toujours de nouveaux placements.", w3t:"Testée par des joueurs", w3d:"De vrais joueurs jouent et testent les niveaux pour trouver un placement juste.", w4t:"Roulette de niveaux", w4d:"Testez-vous sur des niveaux aléatoires et découvrez ce que vous auriez obtenu." },
+home:{ kicker:"DEMONVERSE", headline:"La liste communautaire des démons de Geometry Dash, faite par les joueurs et mise à jour chaque semaine.", statLevels:"NIVEAUX", statUpdates:"MISES À JOUR", statUpdatesVal:"Hebdo", statComm:"GÉRÉE", statCommVal:"Communauté", explore:"Explorer la liste", roulette:"Roulette de niveaux", suggest:"Suggérer un placement", recent:"Changements récents", today:"AUJOURD'HUI", placed:"placé en", above:"au-dessus de", below:"en dessous de", removed:"retiré de la liste", noChanges:"Aucun changement pour l'instant.", why:"Pourquoi DemonVerse ?", helpersTitle:"Aides de la liste", helpersMods:"Modérateurs de la liste", helpersHelpers:"Aides de la liste", helpersPlace:"Aides au placement", helpersSupp:"Soutiens", helpersEmpty:"Nom", w1t:"Gérée par la communauté", w1d:"Les placements viennent de toute la communauté, pas seulement des meilleurs joueurs, donc votre avis compte.", w2t:"Mise à jour chaque semaine", w2d:"La liste est mise à jour chaque semaine, il y a donc toujours de nouveaux placements.", w3t:"Testée par des joueurs", w3d:"De vrais joueurs jouent et testent les niveaux pour trouver un placement juste.", w4t:"Roulette de niveaux", w4d:"Testez-vous sur des niveaux aléatoires et découvrez ce que vous auriez obtenu." },
 filterTitle:"Filtres", filterRatingTitle:"NOTE", filterLengthTitle:"DURÉE", filterRated:"Notés uniquement", filterUnrated:"Non notés uniquement", lenShort:"Court", lenMedium:"Moyen", lenLong:"Long", lenXL:"XL", lenShortTip:"29 s et moins", lenMediumTip:"30 s – 59 s", lenLongTip:"1:00 – 1:59", lenXLTip:"2:00 et plus", filterEmpty:"Aucun niveau ne correspond à ces filtres.", faqTitle:"FAQ", bgDefault:"Par défaut", bgUpload:"Importer", bgLabel:"Arrière-plan",
 rlTitle:"ROULETTE", rlSub:"Choisissez la plage de niveaux (laissez vide pour tous les niveaux)", rlFrom:"Début de la plage", rlTo:"Fin de la plage", rlStart:"DÉMARRER", rlImport:"IMPORTER", rlExport:"EXPORTER", rlReset:"RÉINITIALISER", rlGet:"OBTENEZ {p} %", rlLevelN:"NIVEAU {n}", rlCompleted:"TERMINÉ", rlNext:"SUIVANT", rlEndBtn:"FIN", rlGiveUp:"ABANDONNER", rlOver:"PARTIE TERMINÉE", rlHighest:"Meilleur résultat : {p} %", rlNone:"Aucun niveau terminé", rlNew:"NOUVELLE PARTIE", rlNoLevels:"Aucun niveau dans cette plage.", rlConfirm:"Réinitialiser votre progression de la roulette ?", rlBadFile:"Ce fichier n'est pas une sauvegarde de roulette valide.", rlClose:"Fermer", rlDoneTitle:"NIVEAUX TERMINÉS", rlMissedTitle:"CE QUE VOUS AURIEZ EU",
 faq:[
@@ -2377,7 +2391,7 @@ length: "1:26s",
 name: "Blooming Blossoms",
 host: "nikoberry",
 verifier: "piesy",
-image: "blooming blossoms.jpg",
+image: "blooming blossms.jpe",
 verification: "https://www.youtube.com/watch?v=GU-qfLRoDMo&t=17s",
 id: "130293163",
 length: "1:36s",
@@ -2593,6 +2607,16 @@ id: "136135870",
 length: "1:04s",
 },
 {
+// Extended List #108: fill in the fields below (leave "" to show "Not added").
+name: "DR0WN",
+host: "merkyB",
+verifier: "beastmonstergirl",
+image: "dr0wn.jpe",
+verification: "https://www.youtube.com/watch?v=beiWGlSr9fg",
+id: "150626195",
+length: "1:33s",
+},
+{
 // Extended List #109: fill in the fields below (leave "" to show "Not added").
 name: "arcturus",
 host: "maxfs",
@@ -2621,6 +2645,16 @@ image: "New_Project_2.png",
 verification: "https://www.youtube.com/watch?v=bDIK02YDYHs&source_ve_path=MjM4NTE&embeds_referring_euri=https%3A%2F%2Fdemonlist.org%2F",
 id: "126722733",
 length: "1:11s",
+},
+{
+// EDITABLE NEW SPOT (unrated level): fill in the fields below (leave "" to show "Not added").
+name: "not applicable",
+host: "talbo",
+verifier: "Jyvl01",
+image: "not applicable.jpg",
+verification: "https://www.youtube.com/watch?v=_ogunzMAjUo",
+id: "147533954",
+length: "1:26s",
 },
 {
 // EDITABLE NEW SPOT (unrated level): fill in the fields below (leave "" to show "Not added").
@@ -2848,7 +2882,7 @@ name: "NETWORK",
 host: "Agat3",
 verifier: "vulcanium4",
 image: "network.jpg",
-verification: "",
+verification: "https://www.youtube.com/watch?v=K7wJi01J5D8",
 id: "95176417",
 length: "2:04s",
 },
@@ -3079,7 +3113,7 @@ const UNRATED_LEVELS = [
 "IT MEANS EVERYTING", "LESOPOWAL", "Labyrinth", "Herr Machine", "Azure Flare", "Ace", "Lost in Time 2",
 "BASSLINE JUNKIE", "UNIDENTIFIED", "SILENTMAN ADVENTURES", "SKRTSKRTSKRT", "SANGUINE", "FIBERGLASS",
 "Wild Roses", "Centipede", "ZANBOT", "SUBCONCIOUS", "Lunatic Eyes", "Kintetsu",
-"Shadow of The Past", "Hazard Duty Pay", "Blooming Blossoms", "garden", "NAGE", "Moonflower", "M I S F O R T U N E", "fladge", "Netherix"
+"Shadow of The Past", "Hazard Duty Pay", "Blooming Blossoms", "garden", "NAGE", "Moonflower", "M I S F O R T U N E", "fladge", "Netherix", "Reality Spirituality"
 ];
 
 // EDITABLE SPOTS FOR "RATED ONLY": when someone turns on Rated Only, each unrated level above disappears and one of these
@@ -3114,6 +3148,7 @@ const ratedFillIns = [
 { replaces:"M I S F O R T U N E", name:"", host:"", verifier:"", image:"", verification:"", id:"", length:"" },
 { replaces:"fladge", name:"", host:"", verifier:"", image:"", verification:"", id:"", length:"" },
 { replaces:"Netherix", name:"", host:"", verifier:"", image:"", verification:"", id:"", length:"" },
+{ replaces:"Reality Spirituality", name:"", host:"", verifier:"", image:"", verification:"", id:"", length:"" },
 ];
 
 const normName = v => String(v || "").trim().toLowerCase();
@@ -3591,6 +3626,16 @@ const recentChanges = [
 { date:"2026-11-26", type:"placed", name:"ZANBOT", to:51, above:"KOCMOC", below:"Centipede" },
 ];
 
+// ===== Front page: List Helpers (under "Why DemonVerse?") =====
+// EDITABLE SPOTS: type a person's name between the quotes. Add a new spot by adding another "" (or delete one to remove it).
+// A spot left as "" shows a faint dashed "Name" placeholder.
+const listHelpers = {
+  moderators: ["", "", ""],      // List Moderators
+  helpers: ["", "", ""],         // List Helpers
+  placement: ["", "", ""],       // Placement Helpers
+  supporters: ["", "", ""]       // Supporters
+};
+
 // ===== Front page + page switching (#list = the list, anything else = front page) =====
 (() => {
   const $ = id => document.getElementById(id);
@@ -3632,6 +3677,11 @@ const recentChanges = [
     }).join("");
   };
 
+  const helpersHtml = () => [["helpersMods", "moderators"], ["helpersHelpers", "helpers"], ["helpersPlace", "placement"], ["helpersSupp", "supporters"]].map(([title, group]) =>
+    '<div class="hp-group"><h3>' + h(title) + '</h3><div class="hp-chips">' +
+    (listHelpers[group] || []).map(n => String(n || "").trim() ? '<span class="hp-chip">' + esc(String(n).trim()) + '</span>' : '<span class="hp-chip empty">' + h("helpersEmpty") + '</span>').join("") +
+    '</div></div>').join("");
+
   const ICON = {
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2v2H3zM7 5h14v2H7zM3 11h2v2H3zM7 11h14v2H7zM3 17h2v2H3zM7 17h14v2H7z"/></svg>',
     refresh: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>',
@@ -3664,7 +3714,8 @@ const recentChanges = [
       '</div>' +
       '<div class="hm-social"><a class="hm-chip" href="' + DISCORD + '" target="_blank" rel="noopener noreferrer">' + ICON.discord + ' Discord</a><a class="hm-chip" href="' + X_LINK + '" target="_blank" rel="noopener noreferrer">' + ICON.x + ' X</a></div>' +
       '<div class="hm-grid"><section class="hm-panel"><h2>' + h("recent") + '</h2><div class="hm-scroll">' + recentHtml() + '</div></section>' +
-      '<section class="hm-panel"><h2>' + h("why") + '</h2>' + why + '</section></div>';
+      '<div class="hm-side"><section class="hm-panel"><h2>' + h("why") + '</h2>' + why + '</section>' +
+      '<section class="hm-panel"><h2>' + h("helpersTitle") + '</h2>' + helpersHtml() + '</section></div></div>';
     if (pendingAnim && !isList()) { pendingAnim = false; runCounts(); }
   };
 
