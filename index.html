@@ -1121,12 +1121,191 @@ body:not(.dark-mode) .hp-group{border-top-color:#e2e5ea}
 body:not(.dark-mode) .hp-group h3{color:#69717d}
 body:not(.dark-mode) .hp-chip{background:#f4f5f7;border-color:#d3d7df;color:#20242c}
 body:not(.dark-mode) .hp-chip.empty{background:transparent;color:#8992a2}
+
+
+/* =========================================================
+   DEMONVERSE — WINTER ART DIRECTION PREVIEW
+   Decorative seasonal layer only; existing list data and
+   interactions are intentionally left untouched.
+   ========================================================= */
+:root {
+  --winter-red:#a92732;
+  --winter-deep:#681b25;
+  --winter-pine:#1d493b;
+  --winter-gold:#b99a61;
+  --winter-ice:#d9e5ed;
+}
+body {
+  background-image:
+    radial-gradient(ellipse at 50% -18%, rgba(119,30,42,.22), transparent 54%),
+    radial-gradient(ellipse at 100% 70%, rgba(28,74,59,.12), transparent 38%);
+}
+body.dark-mode {
+  background-color:#090b0e !important;
+  background-image:
+    radial-gradient(ellipse at 50% -18%, rgba(119,30,42,.25), transparent 54%),
+    radial-gradient(ellipse at 100% 70%, rgba(28,74,59,.15), transparent 38%),
+    linear-gradient(180deg,#0b0d11 0%,#090b0e 58%,#0c1112 100%) !important;
+}
+/* Fine garland and warm lights along the header — no pictograms or emoji. */
+header {
+  position:sticky;
+  isolation:isolate;
+  border-bottom:1px solid rgba(185,154,97,.38) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+header::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  left:0;right:0;top:0;height:7px;
+  background:
+    radial-gradient(ellipse at 8px 3px,#e8c77e 0 2px,transparent 3px) 0 0/34px 7px repeat-x,
+    radial-gradient(ellipse at 25px 3px,#9e3440 0 2px,transparent 3px) 0 0/34px 7px repeat-x,
+    linear-gradient(90deg,transparent,rgba(185,154,97,.55),transparent);
+  opacity:.9;
+}
+header::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--winter-pine),var(--winter-gold),var(--winter-red),transparent);
+  opacity:.9;
+}
+.logo-text { text-shadow:0 0 22px rgba(169,39,50,.22); }
+.logo .red { color:#c94b55 !important; }
+.header-icon:hover, #themeToggle:hover {
+  filter:drop-shadow(0 0 7px rgba(185,154,97,.34));
+}
+/* A quiet editorial title treatment on the home screen. */
+.home {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding-bottom:58px;
+}
+.home::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  top:20px;left:50%;transform:translateX(-50%);
+  width:min(980px,94vw);height:390px;
+  border:1px solid rgba(185,154,97,.15);
+  border-bottom:0;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(169,39,50,.17),transparent 66%),
+    linear-gradient(90deg,transparent,rgba(217,229,237,.025),transparent);
+  mask-image:linear-gradient(#000 0%,rgba(0,0,0,.75) 65%,transparent 100%);
+}
+.home::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  left:0;right:0;bottom:0;height:125px;
+  opacity:.65;
+  background:
+    linear-gradient(180deg,transparent,rgba(11,25,22,.55)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 150' preserveAspectRatio='none'%3E%3Cg fill='%231b382f' fill-opacity='.78'%3E%3Cpath d='M0 150V92l22-28 22 28v-16l19-25 19 25v-12l17-23 17 23v66zm108 0V76l22-29 22 29v-17l17-23 17 23v-12l16-21 16 21v103zm770 0V85l22-29 22 29V68l18-24 18 24V55l17-22 17 22v95zm112 0V68l23-31 23 31V51l18-24 18 24V38l17-22 17 22v112zm105 0V91l18-24 18 24V76l16-21 16 21v74z'/%3E%3C/g%3E%3Cg fill='%23b99a61' fill-opacity='.55'%3E%3Ccircle cx='55' cy='108' r='2'/%3E%3Ccircle cx='153' cy='96' r='2'/%3E%3Ccircle cx='1030' cy='92' r='2'/%3E%3Ccircle cx='1140' cy='111' r='2'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% 125px no-repeat;
+}
+.hm-kicker {
+  position:relative;
+  display:table;
+  margin:0 auto 17px !important;
+  padding:8px 20px 9px;
+  color:#d2b47b !important;
+  font-size:10px !important;
+  letter-spacing:.34em !important;
+  border-top:1px solid rgba(185,154,97,.5);
+  border-bottom:1px solid rgba(185,154,97,.5);
+}
+.hm-kicker::before {
+  content:"WINTER EDITION";
+  display:block;
+  margin-bottom:7px;
+  color:#9b7771;
+  font:700 9px Inter,Arial,sans-serif;
+  letter-spacing:.42em;
+}
+.hm-headline {
+  text-shadow:0 3px 24px rgba(0,0,0,.38);
+}
+.hm-actions .hm-btn {
+  border-radius:3px;
+  border-color:rgba(185,154,97,.34);
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 5px 18px rgba(0,0,0,.13);
+}
+.hm-actions .hm-btn.primary {
+  background:linear-gradient(135deg,#9d2935,#671d28) !important;
+  border-color:#a94b50 !important;
+  color:#fff !important;
+}
+.hm-panel {
+  border-radius:4px !important;
+  border-color:rgba(185,154,97,.22) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+.hm-panel h2 {
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(185,154,97,.22);
+}
+/* List view: restrained winter trim, while preserving card dimensions and data. */
+#listView { position:relative; }
+#listView::before {
+  content:"DEMONVERSE  /  WINTER ARCHIVE";
+  display:block;
+  width:min(1260px,calc(100% - 40px));
+  margin:17px auto 12px;
+  padding:9px 0 10px;
+  color:#b99a61;
+  font:700 9px Inter,Arial,sans-serif;
+  letter-spacing:.34em;
+  text-align:center;
+  border-top:1px solid rgba(185,154,97,.28);
+  border-bottom:1px solid rgba(185,154,97,.28);
+}
+.level-card {
+  border-radius:4px !important;
+  border-color:rgba(185,154,97,.2) !important;
+  box-shadow:0 5px 18px rgba(0,0,0,.17) !important;
+}
+.level-card:hover {
+  border-color:rgba(185,154,97,.52) !important;
+}
+.level-card .rank { color:#c5a875; }
+.extended-divider {
+  background:linear-gradient(90deg,transparent,rgba(185,154,97,.65),transparent) !important;
+}
+footer {
+  position:relative;
+  border-top:1px solid rgba(185,154,97,.22);
+  background:linear-gradient(180deg,transparent,rgba(18,38,31,.18));
+  letter-spacing:.08em;
+}
+/* Canvas sits behind interface elements; snow never blocks clicks. */
+#snowCanvas { z-index:1; }
+header,#homeView,#listView,footer { position:relative; z-index:2; }
+header { position:sticky; z-index:1000; }
+@media(max-width:600px) {
+  .home::before { top:8px;height:340px; }
+  .home::after { height:80px;background-size:100% 80px; }
+  .hm-kicker { letter-spacing:.22em !important; }
+  #listView::before { width:calc(100% - 28px);font-size:8px;letter-spacing:.2em; }
+}
+@media(prefers-reduced-motion:reduce) {
+  header::before { opacity:.65; }
+}
+
 </style>
 </head>
 
 <body class="dark-mode">
 
 <div id="bgLayer" aria-hidden="true"></div>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 
 
 <header>
