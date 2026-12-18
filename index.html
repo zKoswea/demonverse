@@ -692,6 +692,7 @@ header.header-hidden { transform:none !important; }
 .rank { display:none; }
 .thumbnail { grid-column:1; grid-row:1; width:100%; height:100%; min-height:140px; border-radius:0; background-color:#101218; background-size:cover !important; background-position:center; cursor:default; position:relative; }
 .thumbnail.has-verification { cursor:pointer; }
+.thumbnail .youtube-thumb { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
 .thumbnail .thumb-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.42); opacity:0; transition:opacity .18s ease; }
 .thumbnail .thumb-play svg { width:64px; height:64px; filter:drop-shadow(0 2px 5px #000); }
 .thumbnail.has-verification:hover .thumb-play, .thumbnail.has-verification:focus-visible .thumb-play { opacity:1; }
@@ -838,7 +839,8 @@ body:not(.dark-mode) .bg-option:hover{background:#edf0f5}
 .rl-prog{margin:22px 0 0;color:#8992a2;font-size:13px;font-weight:700;letter-spacing:1px}
 .rl-req{margin:6px 0 4px;font-family:Montserrat,Inter,Arial,sans-serif;font-style:italic;font-weight:900;font-size:clamp(40px,9vw,64px);letter-spacing:-2px;color:var(--accent-text-2)}
 .rl-card{display:grid;grid-template-columns:minmax(150px,270px) minmax(0,1fr);margin:18px 0 0;background:#1a1d24;border:1px solid #303642;text-align:left;overflow:hidden}
-.rl-thumb{position:relative;display:block;min-height:150px;background:#101218 center/cover no-repeat}
+.rl-thumb{position:relative;display:block;min-height:150px;background:#101218 center/cover no-repeat;overflow:hidden}
+.rl-thumb .rl-youtube-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .rl-thumb .rl-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.42);opacity:0;transition:opacity .18s ease}
 .rl-thumb .rl-play svg{width:60px;height:60px;filter:drop-shadow(0 2px 5px #000)}
 .rl-thumb.has-video:hover .rl-play,.rl-thumb.has-video:focus-visible .rl-play{opacity:1}
@@ -1123,181 +1125,10 @@ body:not(.dark-mode) .hp-chip{background:#f4f5f7;border-color:#d3d7df;color:#202
 body:not(.dark-mode) .hp-chip.empty{background:transparent;color:#8992a2}
 
 
-/* =========================================================
-   DEMONVERSE — WINTER ART DIRECTION PREVIEW
-   Decorative seasonal layer only; existing list data and
-   interactions are intentionally left untouched.
-   ========================================================= */
-:root {
-  --winter-red:#a92732;
-  --winter-deep:#681b25;
-  --winter-pine:#1d493b;
-  --winter-gold:#b99a61;
-  --winter-ice:#d9e5ed;
-}
-body {
-  background-image:
-    radial-gradient(ellipse at 50% -18%, rgba(119,30,42,.22), transparent 54%),
-    radial-gradient(ellipse at 100% 70%, rgba(28,74,59,.12), transparent 38%);
-}
-body.dark-mode {
-  background-color:#090b0e !important;
-  background-image:
-    radial-gradient(ellipse at 50% -18%, rgba(119,30,42,.25), transparent 54%),
-    radial-gradient(ellipse at 100% 70%, rgba(28,74,59,.15), transparent 38%),
-    linear-gradient(180deg,#0b0d11 0%,#090b0e 58%,#0c1112 100%) !important;
-}
-/* Fine garland and warm lights along the header — no pictograms or emoji. */
-header {
-  position:sticky;
-  isolation:isolate;
-  border-bottom:1px solid rgba(185,154,97,.38) !important;
-  box-shadow:0 8px 24px rgba(0,0,0,.18);
-}
-header::before {
-  content:"";
-  position:absolute;
-  z-index:2;
-  pointer-events:none;
-  left:0;right:0;top:0;height:7px;
-  background:
-    radial-gradient(ellipse at 8px 3px,#e8c77e 0 2px,transparent 3px) 0 0/34px 7px repeat-x,
-    radial-gradient(ellipse at 25px 3px,#9e3440 0 2px,transparent 3px) 0 0/34px 7px repeat-x,
-    linear-gradient(90deg,transparent,rgba(185,154,97,.55),transparent);
-  opacity:.9;
-}
-header::after {
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  left:0;right:0;bottom:-1px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--winter-pine),var(--winter-gold),var(--winter-red),transparent);
-  opacity:.9;
-}
-.logo-text { text-shadow:0 0 22px rgba(169,39,50,.22); }
-.logo .red { color:#c94b55 !important; }
-.header-icon:hover, #themeToggle:hover {
-  filter:drop-shadow(0 0 7px rgba(185,154,97,.34));
-}
-/* A quiet editorial title treatment on the home screen. */
-.home {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  padding-bottom:58px;
-}
-.home::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  pointer-events:none;
-  top:20px;left:50%;transform:translateX(-50%);
-  width:min(980px,94vw);height:390px;
-  border:1px solid rgba(185,154,97,.15);
-  border-bottom:0;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(169,39,50,.17),transparent 66%),
-    linear-gradient(90deg,transparent,rgba(217,229,237,.025),transparent);
-  mask-image:linear-gradient(#000 0%,rgba(0,0,0,.75) 65%,transparent 100%);
-}
-.home::after {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  pointer-events:none;
-  left:0;right:0;bottom:0;height:125px;
-  opacity:.65;
-  background:
-    linear-gradient(180deg,transparent,rgba(11,25,22,.55)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 150' preserveAspectRatio='none'%3E%3Cg fill='%231b382f' fill-opacity='.78'%3E%3Cpath d='M0 150V92l22-28 22 28v-16l19-25 19 25v-12l17-23 17 23v66zm108 0V76l22-29 22 29v-17l17-23 17 23v-12l16-21 16 21v103zm770 0V85l22-29 22 29V68l18-24 18 24V55l17-22 17 22v95zm112 0V68l23-31 23 31V51l18-24 18 24V38l17-22 17 22v112zm105 0V91l18-24 18 24V76l16-21 16 21v74z'/%3E%3C/g%3E%3Cg fill='%23b99a61' fill-opacity='.55'%3E%3Ccircle cx='55' cy='108' r='2'/%3E%3Ccircle cx='153' cy='96' r='2'/%3E%3Ccircle cx='1030' cy='92' r='2'/%3E%3Ccircle cx='1140' cy='111' r='2'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% 125px no-repeat;
-}
-.hm-kicker {
-  position:relative;
-  display:table;
-  margin:0 auto 17px !important;
-  padding:8px 20px 9px;
-  color:#d2b47b !important;
-  font-size:10px !important;
-  letter-spacing:.34em !important;
-  border-top:1px solid rgba(185,154,97,.5);
-  border-bottom:1px solid rgba(185,154,97,.5);
-}
-.hm-kicker::before {
-  content:"WINTER EDITION";
-  display:block;
-  margin-bottom:7px;
-  color:#9b7771;
-  font:700 9px Inter,Arial,sans-serif;
-  letter-spacing:.42em;
-}
-.hm-headline {
-  text-shadow:0 3px 24px rgba(0,0,0,.38);
-}
-.hm-actions .hm-btn {
-  border-radius:3px;
-  border-color:rgba(185,154,97,.34);
-  box-shadow:inset 0 1px rgba(255,255,255,.035),0 5px 18px rgba(0,0,0,.13);
-}
-.hm-actions .hm-btn.primary {
-  background:linear-gradient(135deg,#9d2935,#671d28) !important;
-  border-color:#a94b50 !important;
-  color:#fff !important;
-}
-.hm-panel {
-  border-radius:4px !important;
-  border-color:rgba(185,154,97,.22) !important;
-  box-shadow:0 12px 30px rgba(0,0,0,.12);
-}
-.hm-panel h2 {
-  padding-bottom:10px;
-  border-bottom:1px solid rgba(185,154,97,.22);
-}
-/* List view: restrained winter trim, while preserving card dimensions and data. */
-#listView { position:relative; }
-#listView::before {
-  content:"DEMONVERSE  /  WINTER ARCHIVE";
-  display:block;
-  width:min(1260px,calc(100% - 40px));
-  margin:17px auto 12px;
-  padding:9px 0 10px;
-  color:#b99a61;
-  font:700 9px Inter,Arial,sans-serif;
-  letter-spacing:.34em;
-  text-align:center;
-  border-top:1px solid rgba(185,154,97,.28);
-  border-bottom:1px solid rgba(185,154,97,.28);
-}
-.level-card {
-  border-radius:4px !important;
-  border-color:rgba(185,154,97,.2) !important;
-  box-shadow:0 5px 18px rgba(0,0,0,.17) !important;
-}
-.level-card:hover {
-  border-color:rgba(185,154,97,.52) !important;
-}
-.level-card .rank { color:#c5a875; }
-.extended-divider {
-  background:linear-gradient(90deg,transparent,rgba(185,154,97,.65),transparent) !important;
-}
-footer {
-  position:relative;
-  border-top:1px solid rgba(185,154,97,.22);
-  background:linear-gradient(180deg,transparent,rgba(18,38,31,.18));
-  letter-spacing:.08em;
-}
-/* Canvas sits behind interface elements; snow never blocks clicks. */
+/* Falling snowflakes remain; all seasonal decorations have been removed. */
 #snowCanvas { z-index:1; }
 header,#homeView,#listView,footer { position:relative; z-index:2; }
 header { position:sticky; z-index:1000; }
-@media(max-width:600px) {
-  .home::before { top:8px;height:340px; }
-  .home::after { height:80px;background-size:100% 80px; }
-  .hm-kicker { letter-spacing:.22em !important; }
-  #listView::before { width:calc(100% - 28px);font-size:8px;letter-spacing:.2em; }
-}
-@media(prefers-reduced-motion:reduce) {
-  header::before { opacity:.65; }
-}
 
 </style>
 </head>
@@ -1939,6 +1770,16 @@ id: "152827426",
 length: "0:31s",
 },
 {
+// MAX NRG — moved from Up and Coming into Main List at #37.
+name: "MAX NRG",
+host: "",
+verifier: "",
+image: "",
+verification: "",
+id: "",
+length: "",
+},
+{
 name: "Menace",
 host: "Arraegen",
 verifier: "WhizKid05",
@@ -2318,15 +2159,6 @@ id: "143909846",
 length: "1:23s",
 },
 {
-name: "Apocalyptic Trilogy",
-host: "APTeamOfficial",
-verifier: "polterghast",
-image: "at.jpg",
-verification: "https://www.youtube.com/watch?v=RUBbpsTR5eU",
-id: "113443235",
-length: "4:27s",
-},
-{
 name: "SUBCONCIOUS",
 host: "Lunarria",
 verifier: "apu",
@@ -2334,6 +2166,25 @@ image: "subconscious.jpg",
 verification: "https://www.youtube.com/watch?v=lBXO2CTEMfs",
 id: "70744720",
 length: "1:13s",
+},
+{
+// Breathe — added at #79, between SUBCONCIOUS and Apocalyptic Trilogy.
+name: "Breathe",
+host: "",
+verifier: "",
+image: "",
+verification: "",
+id: "",
+length: "",
+},
+{
+name: "Apocalyptic Trilogy",
+host: "APTeamOfficial",
+verifier: "polterghast",
+image: "at.jpg",
+verification: "https://www.youtube.com/watch?v=RUBbpsTR5eU",
+id: "113443235",
+length: "4:27s",
 },
 {
 name: "The Salt Factory",
@@ -3338,7 +3189,7 @@ length: "2:56s",
 // EDITABLE NEW SPOTS ---------------------------------------------------------
 // Fill in the quoted values below to add information to each inserted card.
 // Leave values as "" until you are ready to add that information.
-// image = thumbnail filename; verification = verification-video URL.
+// verification = verification-video URL; thumbnails are generated automatically from this YouTube link. Legacy image fields are ignored.
 
 
 const swapLevels = (a, b) => {
@@ -3356,6 +3207,28 @@ if (levels.length + extendedLevels.length > MAX_POSITIONS) extendedLevels.splice
 
 const WINNER_BADGE = `<span class="lvl-badge badge-winner" role="img" aria-label="2026 LW"><svg viewBox="0 0 452 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="winnerGold" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fff06a"/><stop offset=".18" stop-color="#ffbf00"/><stop offset=".48" stop-color="#d98200"/><stop offset=".72" stop-color="#ffca18"/><stop offset="1" stop-color="#a94d00"/></linearGradient><linearGradient id="winnerShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".48"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#7b3500" stop-opacity=".16"/></linearGradient></defs><rect x="1.5" y="1.5" width="449" height="97" rx="24" fill="#8b4300"/><rect x="4" y="4" width="444" height="92" rx="21" fill="url(#winnerGold)" stroke="#ffe45b" stroke-width="3"/><rect x="9" y="9" width="434" height="82" rx="17" fill="url(#winnerShine)" stroke="#fff2a0" stroke-opacity=".8" stroke-width="1.5"/><path d="M23 13H429" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><text x="226" y="69" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="55" font-weight="900" letter-spacing="1" fill="#fff">2026 LW</text></svg></span>`;
 
+function getYouTubeVideoId(url) {
+  if (!url) return "";
+  try {
+    const parsed = new URL(String(url));
+    const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+    let id = "";
+    if (host === "youtu.be") id = parsed.pathname.split("/").filter(Boolean)[0] || "";
+    else if (host.endsWith("youtube.com")) {
+      if (parsed.pathname === "/watch") id = parsed.searchParams.get("v") || "";
+      else if (/^\/(embed|shorts|live)\//.test(parsed.pathname)) id = parsed.pathname.split("/")[2] || "";
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+  } catch (_) { return ""; }
+}
+function youtubeThumbnailMarkup(url, className) {
+  const videoId = getYouTubeVideoId(url);
+  if (!videoId) return "";
+  const high = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+  const standard = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+  return `<img class="${className}" src="${high}" onerror="this.onerror=null;this.src='${standard}'" alt="" loading="lazy">`;
+}
+
 function createLevelCard(level, index) {
   const rank = index + 1;
   const glowClass = rank >= 4 && rank <= 10 ? "white-glow" : "";
@@ -3366,8 +3239,9 @@ function createLevelCard(level, index) {
   const winner2026Level = "";
   const is2026Winner = !level.blank && winner2026Level.trim().toLowerCase() === nameKey;
   const badges = is2026Winner ? `<div class="level-badges">${WINNER_BADGE}</div>` : "";
-  const hasVideo = !!(level.verification && /^https?:\/\//i.test(level.verification));
-  const thumbnail = `<div class="thumbnail ${level.image ? "" : "blank-thumbnail"} ${hasVideo ? "has-verification" : ""}" style="${level.image ? `background-image:url('${level.image}');` : ""}" ${hasVideo ? `role="link" tabindex="0" onclick="window.open('${level.verification}','_blank','noopener')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('${level.verification}','_blank','noopener')}" aria-label="Watch verification video for ${String(level.name || "level").replace(/&/g,"&amp;").replace(/'/g,"&#39;")}"` : 'aria-label="Level thumbnail"'}>${hasVideo ? `<span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="rgba(12,14,18,.72)" stroke="#fff" stroke-width="2"/><path d="M26 19 45 32 26 45Z" fill="#fff"/></svg></span>` : ""}</div>`;
+  const videoId = getYouTubeVideoId(level.verification);
+  const hasVideo = !!videoId;
+  const thumbnail = `<div class="thumbnail ${hasVideo ? "has-verification" : "blank-thumbnail"}" ${hasVideo ? `role="link" tabindex="0" onclick="window.open('${level.verification}','_blank','noopener')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('${level.verification}','_blank','noopener')}" aria-label="Watch verification video for ${String(level.name || "level").replace(/&/g,"&amp;").replace(/'/g,"&#39;")}"` : 'aria-label="Level thumbnail"'}>${hasVideo ? youtubeThumbnailMarkup(level.verification, "youtube-thumb") + `<span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="rgba(12,14,18,.72)" stroke="#fff" stroke-width="2"/><path d="M26 19 45 32 26 45Z" fill="#fff"/></svg></span>` : ""}</div>`;
   return `<article class="level-card ${glowClass} ${isEmptySlot ? "blank-level" : ""} ${is2026Winner ? "has-badges" : ""}">${badges}${thumbnail}<div class="level-details"><div class="level-name" data-rank="#${rank}">${isEmptySlot ? "" : level.name}</div><div class="metadata-row"><span class="detail-line host-value">${isEmptySlot ? "" : `${displayValue(level.host)}`}</span><span class="detail-line verifier-value">${isEmptySlot ? "" : `${displayValue(level.verifier)}`}</span></div><div class="info-divider" aria-hidden="true"></div><div class="level-info-row"><span class="info-value level-id-value">${isEmptySlot ? "" : displayValue(level.id)}</span><span class="info-value level-length-value">${isEmptySlot ? "" : displayValue(level.length)}</span></div></div></article>`;
 }
 
@@ -3733,12 +3607,13 @@ if (event.key === "Enter" || event.key === " ") { event.preventDefault(); goTop(
     const cls = "rl-card" + (tag ? " has-tag" : "") + (kind === "miss" ? " miss" : "");
     if (!L) return '<div class="' + cls + '" style="grid-template-columns:1fr">' + tagHtml + '<div class="rl-info"><h3 class="rl-name">' + esc(name) + '</h3></div></div>';
     const dv = v => (!v || String(v).trim().toLowerCase() === "not added") ? tr("notAdded") : esc(v);
-    const hasVideo = !!(L.verification && /^https?:\/\//i.test(L.verification));
-    const img = L.image ? "background-image:url('" + String(L.image).replace(/'/g, "%27").replace(/"/g, "%22") + "')" : "";
+    const videoId = getYouTubeVideoId(L.verification);
+    const hasVideo = !!videoId;
     const play = '<span class="rl-play" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="rgba(12,14,18,.72)" stroke="#fff" stroke-width="2"/><path d="M26 19 45 32 26 45Z" fill="#fff"/></svg></span>';
+    const generatedThumb = hasVideo ? youtubeThumbnailMarkup(L.verification, "rl-youtube-thumb") : "";
     const thumb = hasVideo
-      ? '<a class="rl-thumb has-video" href="' + esc(L.verification) + '" target="_blank" rel="noopener noreferrer" style="' + img + '" aria-label="' + esc(tr("verificationVideo")) + '">' + play + '</a>'
-      : '<div class="rl-thumb" style="' + img + '"></div>';
+      ? '<a class="rl-thumb has-video" href="' + esc(L.verification) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(tr("verificationVideo")) + '">' + generatedThumb + play + '</a>'
+      : '<div class="rl-thumb"></div>';
     return '<div class="' + cls + '">' + tagHtml + thumb + '<div class="rl-info"><h3 class="rl-name"><span class="rk">#' + rank + '</span>' + esc(L.name) + '</h3>' +
       '<div class="rl-row"><span>' + dv(L.host) + '</span><span>' + dv(L.verifier) + '</span></div>' +
       '<div class="rl-row second"><span>' + dv(L.id) + '</span><span>' + dv(L.length) + '</span></div></div></div>';
