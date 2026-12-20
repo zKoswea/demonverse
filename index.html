@@ -2032,11 +2032,11 @@ length: "0:50s",
 },
 {
 name: "Dajski",
-host: "",
-verifier: "",
+host: "Nataliee",
+verifier: "Ailaide",
 image: "",
-verification: "",
-id: "",
+verification: "https://www.youtube.com/watch?v=xVud9hUilqc",
+id: "147209756",
 length: "1:00s",
 },
 {
@@ -2405,11 +2405,11 @@ length: "1:13s",
 },
 {
 name: "DISTORTION",
-host: "",
-verifier: "",
+host: "Ka1sa04‬",
+verifier: "Karma",
 image: "",
-verification: "",
-id: "",
+verification: "https://www.youtube.com/watch?v=8iSgxah5bJY",
+id: "144371160",
 length: "0:54s",
 },
 {
@@ -2956,9 +2956,10 @@ const UNRATED_LEVELS = [
 "DR0WN", "l o v e", "not applicable", "Marks", "Breathe", "Bellatrix", "GHQIE", "AMY", "MAX NRG", "I N J U R Y", "DISTORTION", "blight"
 ];
 
-// EDITABLE SPOTS FOR "RATED ONLY": when someone turns on Rated Only, each unrated level above disappears and one of these
-// spots takes its place (same position on the list). Fill in the quoted values to put a rated level there.
-// "replaces" = the unrated level this spot stands in for. Leave the other values as "" until you have the level.
+// EDITABLE SPOTS FOR "RATED ONLY": these are reserved replacement entries that appear
+// at the VERY BOTTOM of Rated Only, after every normally rated level.
+// "replaces" is just a note identifying which unrated level the entry is associated with;
+// it does NOT control the entry's position. Fill in name/host/verifier/etc. to add a rated level.
 const ratedFillIns = [
 { replaces:"IT MEANS EVERYTING", name:"", host:"", verifier:"", image:"", verification:"", id:"", length:"" },
 { replaces:"LESOPOWAL", name:"", host:"", verifier:"", image:"", verification:"", id:"", length:"" },
@@ -3029,12 +3030,19 @@ function displayLevels() {
   let candidates;
 
   if (filters.mode === "rated") {
-    // Remove every unrated level entirely, then append the same number of editable
-    // blank slots at the bottom so Rated Only still contains exactly 150 positions.
+    // Keep all normally rated levels in their original order.
     const rated = everything.filter(level => !isUnrated(level));
+
+    // Never insert a ratedFillIns entry where its "replaces" level used to be.
+    // All replacement entries (filled or blank) are appended after the rated list.
+    // This preserves exactly 150 visible positions when the source list has 150.
     const removedCount = everything.length - rated.length;
-    const bottomSlots = Array.from({ length: removedCount }, (_, i) => ratedFillIns[i] || blankRatedSlot());
-    candidates = rated.concat(bottomSlots);
+    const bottomSlots = Array.from(
+      { length: removedCount },
+      (_, i) => ratedFillIns[i] || blankRatedSlot()
+    );
+
+    candidates = [...rated, ...bottomSlots];
   } else if (filters.mode === "unrated") {
     // Unrated Only contains only the levels named in UNRATED_LEVELS; no padding.
     candidates = everything.filter(level => isUnrated(level));
