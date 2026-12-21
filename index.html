@@ -1133,6 +1133,22 @@ body:not(.dark-mode) .hp-chip.empty{background:transparent;color:#8992a2}
 header,#homeView,#listView,footer { position:relative; z-index:2; }
 header { position:sticky; z-index:1000; }
 
+/* Up and Coming Top 1s archive */
+.top-one-nav{font:800 18px Inter,Arial,sans-serif !important; color:#aeb5c2 !important; border:0 !important; border-radius:0 !important; background:transparent !important}
+.top-one-nav:hover{color:#fff !important; background:transparent !important}
+.top-ones-page{max-width:1100px;margin:0 auto;padding:34px 18px 50px;min-height:65vh}
+.top-ones-page[hidden]{display:none}
+.top-ones-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 auto 22px;max-width:1000px}
+.top-ones-kicker{margin:0 0 5px;color:var(--accent-text-2);font:800 11px Inter,Arial,sans-serif;letter-spacing:.2em}
+.top-ones-heading h1{margin:0;font:900 clamp(28px,5vw,38px) Montserrat,Inter,Arial,sans-serif;font-style:italic}
+.top-ones-subtitle{margin:8px 0 0;color:#8992a2;font-size:13px}
+.top-ones-back{padding:10px 15px;border:1px solid #303746;border-radius:7px;background:#161b26;color:#f4f5f7;font:700 13px Inter,Arial,sans-serif;cursor:pointer}
+.top-ones-back:hover{border-color:var(--accent);background:#202637}
+body:not(.dark-mode) .top-ones-subtitle{color:#69717d}
+body:not(.dark-mode) .top-ones-back{background:#fff;color:#20242c;border-color:#d3d7df}
+.top-ones-list{margin-top:0}
+@media(max-width:480px){.top-ones-heading{align-items:flex-start}.top-ones-back{padding:8px 11px;font-size:12px}}
+
 </style>
 </head>
 
@@ -1156,6 +1172,7 @@ header { position:sticky; z-index:1000; }
       <input type="file" id="bgFile" accept="image/*" hidden>
     </div>
     <button class="header-icon" type="button" id="openRoulette" aria-haspopup="dialog" aria-label="Roulette" title="Roulette"><svg viewBox="0 0 24 24" aria-hidden="true" class="wheel-icon"><g class="wheel-spin"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="10" r="7.4" stroke-width="1.8"/><path stroke-width="1.5" d="M12 2.6v14.8M4.6 10h14.8M6.8 4.8l10.4 10.4M17.2 4.8 6.8 15.2"/></g><circle cx="12" cy="10" r="2.2" fill="currentColor"/><circle cx="12" cy="10" r=".9" fill="#131722"/></g><path d="M9.2 18.9h5.6l2.7 3.1H6.5Z" fill="currentColor"/></svg></button>
+    <button class="header-icon top-one-nav" type="button" id="openTopOnes" aria-label="Up and Coming Top 1s" title="Up and Coming Top 1s">1</button>
     <button class="header-icon" type="button" id="openFaq" aria-controls="faqPanel" aria-expanded="false" aria-label="FAQ" title="FAQ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm-.1-13.2c-2 0-3.3 1.2-3.4 3h2c.1-.8.6-1.2 1.4-1.2.8 0 1.3.4 1.3 1.1 0 .6-.3.9-1.1 1.5-1 .7-1.5 1.4-1.5 2.7v.4h2v-.3c0-.8.2-1.1 1.1-1.8 1-.7 1.6-1.4 1.6-2.6 0-1.7-1.4-2.8-3.4-2.8ZM11 16h2v2h-2z"/></svg></button>
   </nav>
   <div class="header-spacer"></div>
@@ -1221,6 +1238,17 @@ placeholder="Search levels..."
 
 </div><!-- /listView -->
 
+<div id="topOnesView" class="top-ones-page" hidden>
+  <div class="top-ones-heading">
+    <div>
+      <p class="top-ones-kicker">UP AND COMING</p>
+      <h1>TOP 1s</h1>
+      <p class="top-ones-subtitle">Every level that is potentially top 1 difficulty.</p>
+    </div>
+    <button class="top-ones-back" type="button" id="backFromTopOnes">← Back</button>
+  </div>
+  <main class="list-container top-ones-list" id="topOnesList"></main>
+</div>
 
 <footer>
 DemonVerse • Community Geometry Dash Demon List
@@ -3524,15 +3552,56 @@ const listHelpers = {
   placement: ["reigenthere1", "hockeyex1000", "avaicide"], // Placement Helpers
 };
 
+// ===== UP AND COMING TOP 1s — EDITABLE ARCHIVE =====
+// 30 reserved spots. Fill in each object's fields to add a former Up and Coming #1.
+// Leave every value as "" for a blank editable spot. Add/remove objects to change the total.
+// Fields: name, host, verifier, id, length, verification (YouTube URL).
+const upComingTopOnes = [
+  { name:"Heliopolis", host:"MindCap", verifier:"Open Verification", id:"136530685", length:"2:18s", verification:"https://www.google.com/search?client=opera-gx&hs=6Rp&sca_esv=da37863362dff454&sxsrf=AKL5yDjEb11c3fNJgHYfvzs8St3UD5ghaw:1797885914769&udm=2&fbs=ACAhTvwdifjn2dKXmjtOfBxVFl_koHVe5RLSnJlTH2QYaq_YVWJKALjCNlIJviHEZmQkH1v0iYpCrBG8JThOi_XJE2meg5X4qxN2dFuej1xsn0G4PdxdSVK2uS77i1eiig2e_Z-zpdSxJYvtdHKojvj_FEcoJ_UlaYNtgIYRDjSfuPlHc5E0uEXEScnZFOjKP3BPbtHPMnqysZTa3l4CvfQqSqwGCFQ1vQ&q=heliopolis+geometry+dash&sa=X&ved=2ahUKEwjk8a76ruWYAxX7hysGHerhOzQQtKgLegQIGxAB&biw=1878&bih=954&dpr=1#sv=CAMSURoyKhBlLXhHZ2xTSnFiX2plRWpNMg54R2dsU0pxYl9qZUVqTToOVmlSN0pZRkI2LU5Hb00gBCoXCgFzEhBlLXhHZ2xTSnFiX2plRWpNGAEwARgHIIHkse8CSggQAhgBIAIoAQ" }, // Spot 1
+  { name:"Angelicide", host:"lexycat", verifier:"Open Verfication", id:"102135018", length:"2:18s", verification:"https://www.google.com/search?q=angelicide+geometry+dash&client=opera-gx&hs=rUp&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDiNBzdJTlYsYY00sH5vpljvVtS6Mg%3A1797886084414&ei=hJApa6DsGK_vruEP_PyCSA&ved=2ahUKEwigvqHLr-WYAxWvtysGHXy-AAkQ4dUDegQIBxAN&uact=5&oq=angelicide+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIYYW5nZWxpY2lkZSBnZW9tZXRyeSBkYXNoMgcQIxjJAhgnMgQQABgeMgYQABgIGB5I3AtQAFi-CnAAeACQAQCYAUOgAaQFqgECMTG4AQPIAQD4AQGYAgugAsgFwgIGEAAYBxgewgIIEAAYBxgeGAqYAwDiAwUSATEgQJIHAjExoAfxKLIHAjExuAfIBcIHBTAuOS4yyAcXgAgB&sclient=gws-wiz-img#sv=CAMSURoyKhBlLXFMbGtoQmdHNW1FeldNMg5xTGxraEJnRzVtRXpXTToOd05vVFhZOUJEVXBRak0gBCoXCgFzEhBlLXFMbGtoQmdHNW1FeldNGAEwARgHIJ3k2uYKSggQAhgBIAIoAQ" }, // Spot 3
+  { name:"Aternus", host:"Riot", verifier:"Open Verification", id:"102647436", length:"1:14s", verification:"https://www.google.com/search?q=aeternu+sgeometry+dash&client=opera-gx&hs=jnU&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDhKxN29TdFro6GSAN992B6QRZ2NCw%3A1797885972329&ei=FJApa-TDE7G2mLQPgane6Qw&ved=2ahUKEwjkneiVr-WYAxUxG4YAHYGUN80Q4dUDegQIBxAN&uact=5&oq=aeternu+sgeometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIWYWV0ZXJudSBzZ2VvbWV0cnkgZGFzaEirG1D0Alj7GXAHeACQAQCYAUmgAagHqgECMTW4AQPIAQD4AQGYAhOgAqQGwgIFEAAYgATCAgQQABgewgIGEAAYCBgewgIGEAAYBxgewgIIEAAYCBgHGB7CAggQABgFGAcYHsICCBAAGAcYHhgKwgIKEAAYCBgHGB4YCpgDAIgGAZIHAjE5oAfaO7IHAjEyuAeTBsIHBjUuMTIuMsgHJYAIAQ&sclient=gws-wiz-img#sv=CAMSURoyKhBlLWpNY1NLV1RYQTkzNDVNMg5qTWNTS1dUWEE5MzQ1TToOYjhNbVkyU1VQaG9TTE0gBCoXCgFzEhBlLWpNY1NLV1RYQTkzNDVNGAEwARgHILP9pMABSggQAhgBIAIoAQ" }, // Spot 4
+  { name:"KOCMOC UNLEASHED", host:"cherryteam", verifier:"Arshadow", id:"N/A", length:"N/A", verification:"https://www.google.com/search?q=kocmoc+unleashed+geometry+dash&client=opera-gx&hs=r&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDijLK2N8DpE00VRXeZYMb-GQ56wyQ%3A1797886122673&ei=qpApa7DHKMKKruEPqM26sA0&oq=kocmoc+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIUa29jbW9jIGdlb21ldHJ5IGRhc2gqBggAGAcYHjIGEAAYBxgeMggQABgHGB4YCjIFEAAYgAQyCBAAGAcYHhgKMgQQABgeMgQQABgeMgQQABgeMgYQABgFGB4yBhAAGAUYHjIGEAAYCBgeSPELUABYnARwAHgAkAEAmAFdoAGZA6oBATa4AQHIAQD4AQGYAgWgAtACwgIIEAAYCBgHGB6YAwCSBwE1oAebJLIHATW4B9ACwgcFMC4yLjPIBw6ACAE&sclient=gws-wiz-img#sv=CAMSUxoyKhBlLUJ5cTl1aUxQQmt1ZkZNMg5CeXE5dWlMUEJrdWZGTToOVkNzYlgxUU1NeW9wVU0gBCoXCgFzEhBlLUJ5cTl1aUxQQmt1ZkZNGAEwAVACGAcgu6797wZKCBACGAEgAigB" }, // Spot 5
+  { name:"Sweeping Demon 2", host:"Temp", verifier:"Taiago", id:"N/A", length:"N/A", verification:"https://www.google.com/search?q=sweeping+demon+2+geometry+dash&client=opera-gx&hs=TtU&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDjEOMVYQ0VAbeoHtnwLAQtgIbPQ0A%3A1797886327726&ei=d5Epa-7gK4elj94PhcmfwQc&ved=2ahUKEwiu-KO_sOWYAxWH0sMFHYXkJ3gQ4dUDegQIBxAN&uact=5&oq=sweeping+demon+2+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIec3dlZXBpbmcgZGVtb24gMiBnZW9tZXRyeSBkYXNoMgYQABgeGApI2hBQAFiDD3AAeACQAQGYAbUCoAHvDaoBBzcuNC4yLjG4AQPIAQD4AQGYAgmgAu0GwgIGEAAYBxgewgIIEAAYBxgeGArCAggQABgIGAcYHsICCBAAGAUYBxgewgIGEAAYCBgemAMAkgcFNi4yLjGgB8kpsgcFNi4yLjG4B-0GwgcFMS41LjPIBxOACAE&sclient=gws-wiz-img#sv=CAMSURoyKhBlLS1uNjdTQW9DaFpYUG9NMg4tbjY3U0FvQ2haWFBvTToOQlJxTnVOblhoSUxVOU0gBCoXCgFzEhBlLS1uNjdTQW9DaFpYUG9NGAEwARgHIJG5l_QBSggQAhgBIAIoAQ" }, // Spot 6
+  { name:"Exasperation", host:"Thycket", verifier:"spookkd", id:"N/A", length:"N/A", verification:"https://www.google.com/search?q=exasperation+geometry+dash&client=opera-gx&hs=6E&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDhLelJzOxHuDiN2_UClvO7Z0PEeug%3A1797886385826&ei=sZEpa6_7MdOrruEPjcjPiQs&ved=2ahUKEwjvl_7asOWYAxXTlSsGHQ3kM7EQ4dUDegQIBxAN&uact=5&oq=exasperation+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIaZXhhc3BlcmF0aW9uIGdlb21ldHJ5IGRhc2gyBRAAGIAEMgUQABiABDIEEAAYHjIEEAAYHjIEEAAYHjIIEAAYBRgHGB4yCBAAGAUYBxgeMgYQABgIGB4yCBAAGAgYHhgKMgYQABgIGB5IphVQAFiDFHACeACQAQCYAUmgAaAGqgECMTS4AQPIAQD4AQGYAg2gAqQFwgIGEAAYBxgewgIIEAAYBxgeGArCAggQABgIGAcYHsICChAAGAgYBxgeGAqYAwCSBwIxM6AHmVSyBwIxMbgHngXCBwUwLjkuNMgHI4AIAQ&sclient=gws-wiz-img#sv=CAMSXhoyKhBlLXc4cXhHSktUM0s4OTdNMg53OHF4R0pLVDNLODk3TToObWFZZG9zbDVaZXdwa00gBCokCg5uRVB4NDFlUFE2VjRpTRIQZS13OHF4R0pLVDNLODk3TRgAMAEYByCny9y7D0oIEAIYASACKAE" }, // Spot 7
+  { name:"Silent Acropolis", host:"ThePurgatory", verifier:"Hover", id:"N/A", length:"1:28s", verification:"https://www.google.com/search?q=silent+acropolis+geometry+dash&client=opera-gx&hs=WyU&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDiPcRC9zQuwJk3OnCusjvnwRv1MtQ%3A1797886640463&ei=sJIpa57rG67IruEP8cS0gQQ&oq=silent+acro+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIZc2lsZW50IGFjcm8gZ2VvbWV0cnkgZGFzaCoGCAAYBxgeMgYQABgHGB5IpxpQAFj3EHACeACQAQCYAUigAZ4GqgECMTO4AQHIAQD4AQGYAg6gApAGwgIIEAAYBxgeGArCAggQABgIGAcYHsICBhAAGAgYHpgDAJIHAjE0oAfZM7IHAjEyuAeMBsIHBjMuMTAuMcgHHIAIAQ&sclient=gws-wiz-img#sv=CAMSXhoyKhBlLVVJaV9QZjNzUms1VkZNMg5VSWlfUGYzc1JrNVZGTToOSXd2bGwwRVp0MzB4LU0gBCokCg5BT0g2aWwxbWZQRGFfTRIQZS1VSWlfUGYzc1JrNVZGTRgAMAEYByClrt3HAUoIEAIYASACKAE" }, // Spot 8
+  { name:"BETIRU", host:"Kondziu", verifier:"Zwariowany Wojtek", id:"135988251", length:"1:45s", verification:"https://www.google.com/search?q=BETIRU+geometry+dash&client=opera-gx&hs=Kfp&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDjjsOr6X9ZKEdhY0Qm3A-_ktIJ-6A%3A1797886733213&ei=DZMpa8_KDLHBruEPz9i9SA&ved=2ahUKEwiPhdGAsuWYAxWxoCsGHU9sDwkQ4dUDegQIBxAN&uact=5&oq=BETIRU+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIUQkVUSVJVIGdlb21ldHJ5IGRhc2hIgAJQAFgAcAB4AJABAJgBQaABQaoBATG4AQPIAQD4AQL4AQGYAgCgAgCYAwCSBwCgBwyyBwC4BwDCBwDIBwCACAE&sclient=gws-wiz-img#sv=CAMSURoyKhBlLU1jYVZ3VWI1SVlQQ2ZNMg5NY2FWd1ViNUlZUENmTToOeGxmbDZwdHRQcHlIVE0gBCoXCgFzEhBlLU1jYVZ3VWI1SVlQQ2ZNGAEwARgHIKHzgaEOSggQAhgBIAIoAQ" }, // Spot 9
+  { name:"Vehemence", host:"MadisonYuko", verifier:"Open Verification", id:"96572223", length:"2:26s", verification:"https://www.google.com/search?q=vehemence+geometry+dash&client=opera-gx&hs=E2U&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDjeQCSKiPZ-9eytNKctiLh1HqDeog%3A1797886870465&ei=lpMpa5XrG42tj94P4NbwyQ8&ved=2ahUKEwiVjorCsuWYAxWN1sMFHWArPPkQ4dUDegQIBxAN&uact=5&oq=vehemence+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIXdmVoZW1lbmNlIGdlb21ldHJ5IGRhc2gyBRAAGIAEMgQQABgeMgYQABgFGB4yBhAAGAgYHjIGEAAYCBgeSJcNUABYpwxwAXgAkAEAmAFHoAH_BKoBAjEwuAEDyAEA-AEBmAIIoALfA8ICBhAAGAcYHsICCBAAGAgYBxgewgIIEAAYBRgHGB6YAwCSBwE4oAfzMLIHATe4B90DwgcFMC42LjLIBxSACAE&sclient=gws-wiz-img#sv=CAMSURoyKhBlLWxoclE1TkNqZEtQal9NMg5saHJRNU5DamRLUGpfTToOSEV2djFUTVVCTlhGWE0gBCoXCgFzEhBlLWxoclE1TkNqZEtQal9NGAEwARgHIPHIpbAKSggQAhgBIAIoAQ" }, // Spot 10
+  { name:"Eternal Silence", host:"RealVet", verifier:"Open Verification", id:"145032622", length:"1:28s", verification:"https://www.google.com/search?q=eternal+silence+geometry+dash&client=opera-gx&hs=oO&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDhoUYBMVg7dnRfMMEu4EIekWpp5uw%3A1797886987522&ei=C5Qpa_GgH_unruEPqtqG2Ag&ved=2ahUKEwix0vL5suWYAxX7kysGHSqtAYsQ4dUDegQIBxAN&uact=5&oq=eternal+silence+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIdZXRlcm5hbCBzaWxlbmNlIGdlb21ldHJ5IGRhc2gyBhAAGAcYHkiBDFAAWNEKcAB4AJABAJgBTaAB_AaqAQIxNLgBA8gBAPgBAZgCDKACnQbCAggQABgHGB4YCsICCBAAGAgYBxgewgIIEAAYBRgHGB7CAgQQABgewgIGEAAYCBgemAMAkgcCMTKgB40ysgcCMTK4B50GwgcFNC43LjHIBxWACAE&sclient=gws-wiz-img#sv=CAMSURoyKhBlLVpFWmhsUTYydjNpMUhNMg5aRVpobFE2MnYzaTFITToOMEx6ekw0M1VJcDZOMk0gBCoXCgFzEhBlLVpFWmhsUTYydjNpMUhNGAEwARgHINyAqJsLSggQAhgBIAIoAQ" }, // Spot 11
+  { name:"EVISCERATE", host:"Darksive", verifier:"Surpl3x", id:"N/A", length:"1:01s", verification:"https://www.google.com/search?q=EVISCERATE+geometry+dash&client=opera-gx&hs=3kp&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDi8XaLbFyuZkajPfvRgbYxRyOG-Gw%3A1797887088034&ei=cJQpa7DVAdrBruEPg_OnkQw&ved=2ahUKEwiwzemps-WYAxXaoCsGHYP5KcIQ4dUDegQIBxAN&uact=5&oq=EVISCERATE+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIYRVZJU0NFUkFURSBnZW9tZXRyeSBkYXNoSIYMUABY6ApwAHgAkAEAmAFGoAHEAaoBATO4AQPIAQD4AQL4AQGYAgCgAgCYAwCSBwCgBySyBwC4BwDCBwDIBwCACAE&sclient=gws-wiz-img#sv=CAMSUxoyKhBlLVkxc1FlOUFYVTczeGlNMg5ZMXNRZTlBWFU3M3hpTToOd2RoNTBERGJSYmpNYU0gBCoXCgFzEhBlLVkxc1FlOUFYVTczeGlNGAEwAVACGAcg2tm_oApKCBACGAEgAigB" }, // Spot 12
+  { name:"TEETH FORTRESS II", host:"Koko", verifier:"Whizkid05", id:"N/A", length:"2:32s", verification:"https://www.google.com/search?q=teeth+fortress+ii+geometry+dash&client=opera-gx&hs=Jmp&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDgtq-HPN3jsVgmfQD3aW-kWxL0rnA%3A1797887166167&ei=vpQpa_LeCbvuruEPoKmuwAE&ved=2ahUKEwjytYrPs-WYAxU7tysGHaCUCxgQ4dUDegQIBxAN&uact=5&oq=teeth+fortress+ii+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIfdGVldGggZm9ydHJlc3MgaWkgZ2VvbWV0cnkgZGFzaDIEEAAYHkiGG1AAWOIZcAB4AJABAJgBSaAB0QeqAQIxN7gBA8gBAPgBAZgCEaACgAjCAgYQABgHGB7CAggQABgHGB4YCsICCBAAGAgYBxgewgIIEAAYBRgHGB7CAgYQABgFGB6YAwCSBwIxN6AH-CqyBwIxN7gHgAjCBwU5LjUuM8gHG4AIAQ&sclient=gws-wiz-img#sv=CAMSXhoyKhBlLVE2a0JhTFRNSmNiU3lNMg5RNmtCYUxUTUpjYlN5TToOVzNDN3RRRzd3WkFoN00gBCokCg5OSU90VDc0ang5WGhPTRIQZS1RNmtCYUxUTUpjYlN5TRgAMAEYByDKwOchSggQAhgBIAIoAQ" }, // Spot 13
+  { name:"The Devourer", host:"IMati", verifier:"Open Verification", id:"97130163", length:"1:12s", verification:"https://www.google.com/search?q=the+devourer+geometry+dash&client=opera-gx&hs=9V&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDgSnNVjFxJawwED9N8x2kCPuxcLDQ%3A1797887442475&ei=0pUpa5ifHNSrruEP7u2u8QQ&oq=the+devo+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIWdGhlIGRldm8gZ2VvbWV0cnkgZGFzaCoGCAAYBxgeMgYQABgHGB4yBhAAGAcYHjIGEAAYBxgeSO8iUABYphlwAHgAkAEAmAFDoAHKB6oBAjE3uAEByAEA-AEC-AEBmAIKoALmBMICBRAAGIAEwgIIEAAYBRgHGB7CAgYQABgFGB7CAggQABgHGB4YCsICEBAAGIAEGIoFGEMYsQMYgwHCAgoQABiABBiKBRhDwgILEAAYgAQYsQMYgwHCAggQABgIGAcYHsICChAAGAgYBxgeGAqYAwCSBwIxMKAH1kKyBwIxMLgH5gTCBwUwLjcuM8gHHIAIAQ&sclient=gws-wiz-img#sv=CAMSURoyKhBlLXFWYk5HUnVxaGduNDdNMg5xVmJOR1J1cWhnbjQ3TToOejhNdFZMX1JjaHd1V00gBCoXCgFzEhBlLXFWYk5HUnVxaGduNDdNGAEwARgHILGcm7wFSggQAhgBIAIoAQ" }, // Spot 14
+  { name:"ASCENSION TO HEAVEN", host:"Blueskii", verifier"Denni", id:"N/A", length:"4:58s", verification:"https://www.google.com/search?q=geometry+dash+ascended&client=opera-gx&hs=7tp&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDgBvNsC3JY99XVgm1p60pf_DSBBaw%3A1797887650208&ei=opYpa5OcDOuSruEP1JHQCA&oq=asc+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIRYXNjIGdlb21ldHJ5IGRhc2gqCAgBGAcYHhgKMgYQABgHGB4yCBAAGAcYHhgKMgYQABgHGB4yBhAAGAcYHjIGEAAYBxgeMgYQABgHGB4yCBAAGAgYBxgeMgQQABgeMggQABgFGAcYHjIIEAAYBRgHGB5I8yNQAFiYGHACeACQAQCYAVWgAeYCqgEBNbgBAcgBAPgBAZgCB6AChgPCAgoQABiABBiKBRhDwgIFEAAYgATCAgYQABgIGB6YAwCSBwE3oAemGrIHATW4B4ADwgcFMC40LjPIBxaACAE&sclient=gws-wiz-img#sv=CAMSURoyKhBlLVJURjlCNkhwd29kYVdNMg5SVEY5QjZIcHdvZGFXTToOS0diMGRxbHFWME1qT00gBCoXCgFzEhBlLVJURjlCNkhwd29kYVdNGAEwARgHIMiuk5kFSggQAhgBIAIoAQ" }, // Spot 15
+  { name:"Korobeiniki", host:"OneAlphaHelix", verifier:"OneAlphaHelix", id:"N/A", length:"1:33s", verification:"https://www.google.com/search?q=korobeiniki+geometry+dash&client=opera-gx&hs=7tp&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDgBvNsC3JY99XVgm1p60pf_DSBBaw%3A1797887650208&ei=opYpa5OcDOuSruEP1JHQCA&ved=2ahUKEwiT9fG1teWYAxVriSsGHdQIFAEQ4dUDegQIBxAN&uact=5&oq=korobeiniki+geometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIZa29yb2JlaW5pa2kgZ2VvbWV0cnkgZGFzaEjwqAdQAFi_pwdwAXgAkAEAmAGgBKABqRCqAQs3LjIuMi4xLjAuMbgBA8gBAPgBAZgCBqAC9QLCAgcQIxjJAhgnwgIQEAAYgAQYigUYQxixAxiDAcICChAAGIAEGIoFGEPCAgYQABgHGB7CAgsQABiABBixAxiDAcICCBAAGAcYHhgKwgIIEAAYCBgHGB6YAwCSBwE2oAe8GLIHATW4B_ECwgcFMC4yLjTIBxCACAE&sclient=gws-wiz-img#sv=CAMSURoyKhBlLVBQV3VVVE4xVG5ydXFNMg5QUFd1VVROMVRucnVxTToONVhWZ2dueDEwMElyd00gBCoXCgFzEhBlLVBQV3VVVE4xVG5ydXFNGAEwARgHIJT9vccKSggQAhgBIAIoAQ" }, // Spot 16
+  { name:"Tsunami", host:"OniLink", verifier:"Zoink", id:"N/A", length:"N/A", verification:"https://www.google.com/search?q=tsunami+ngeometry+dash&client=opera-gx&hs=L7p&sca_esv=da37863362dff454&udm=2&biw=1878&bih=954&sxsrf=AKL5yDhRibrpRjuwKOtxp0thcZBn1P7Juw%3A1797888470620&ei=1pkpa82pJeuqruEPhJDb4Ak&ved=2ahUKEwjN7Iu9uOWYAxVrlSsGHQTIFpwQ4dUDegQIBxAN&uact=5&oq=tsunami+ngeometry+dash&gs_lp=Egtnd3Mtd2l6LWltZyIWdHN1bmFtaSBuZ2VvbWV0cnkgZGFzaEiUCVAAWJwIcAB4AJABAJgBRqABlwSqAQE5uAEDyAEA-AEBmAIHoALKA8ICBhAAGAcYHsICCBAAGAcYHhgKwgIIEAAYCBgHGB7CAggQABgFGAcYHpgDAJIHATegB8AvsgcBN7gHygPCBwUwLjMuNMgHFoAIAQ&sclient=gws-wiz-img#sv=CAMSXhoyKhBlLUNhZDVhLTRLb0NBXzVNMg5DYWQ1YS00S29DQV81TToOOGs3Q3ZiR2dyR1FzTk0gBCokCg5ydzZueTVPNTNUQkhUTRIQZS1DYWQ1YS00S29DQV81TRgAMAEYByDCna2sCkoIEAIYASACKAE" }, // Spot 17
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 18
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 19
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 20
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 21
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 22
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 23
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 24
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 25
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 26
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 27
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 28
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 29
+  { name:"", host:"", verifier:"", id:"", length:"", verification:"" }, // Spot 30
+];
+
 // ===== Front page + page switching (#list = the list, anything else = front page) =====
 (() => {
   const $ = id => document.getElementById(id);
-  const homeEl = $("homeView"), listEl = $("listView");
+  const homeEl = $("homeView"), listEl = $("listView"), topOnesEl = $("topOnesView");
   const DISCORD = "https://discord.gg/DAQSa8vfT", X_LINK = "https://x.com/demonversegd";
   const h = k => { const t = (translations[currentLanguage] || {}).home || {}; return t[k] != null ? t[k] : translations.en.home[k]; };
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const all = () => levels.concat(extendedLevels);
   const isList = () => location.hash === "#list";
+  const isTopOnes = () => location.hash === "#top-ones";
+  const renderTopOnes = () => {
+    const target = $("topOnesList");
+    if (target) target.innerHTML = upComingTopOnes.map((level, index) => createLevelCard(level, index)).join("");
+  };
   const locales = { en: "en-US", ru: "ru-RU", es: "es-ES", fr: "fr-FR" };
   let pendingAnim = true;
 
@@ -3619,11 +3688,12 @@ const listHelpers = {
   };
 
   const apply = skipRender => {
-    const list = isList();
-    homeEl.hidden = list; listEl.hidden = !list;
-    const shown = list ? listEl : homeEl;
+    const list = isList(), topOnes = isTopOnes();
+    homeEl.hidden = list || topOnes; listEl.hidden = !list; topOnesEl.hidden = !topOnes;
+    const shown = list ? listEl : topOnes ? topOnesEl : homeEl;
     shown.classList.remove("view-in"); void shown.offsetWidth; shown.classList.add("view-in");
-    if (!list) { pendingAnim = true; if (!skipRender) renderHome(); }
+    if (!list && !topOnes) { pendingAnim = true; if (!skipRender) renderHome(); }
+    if (topOnes) renderTopOnes();
     window.scrollTo(0, 0);
   };
 
@@ -3667,9 +3737,11 @@ const listHelpers = {
       flash(btn, "hm-pop", 600);
     }
   });
-  $("logo").addEventListener("click", () => { if (isList()) { location.hash = "home"; apply(); } });
+  $("openTopOnes").addEventListener("click", () => { location.hash = "top-ones"; apply(); });
+  $("backFromTopOnes").addEventListener("click", () => { location.hash = "list"; apply(); });
+  $("logo").addEventListener("click", () => { if (isList() || isTopOnes()) { location.hash = "home"; apply(); } });
   window.addEventListener("hashchange", () => apply());
-  window.isHomeView = () => !isList();
+  window.isHomeView = () => !isList() && !isTopOnes();
   window.showListView = () => { location.hash = "list"; apply(); };
   window.renderHome = renderHome;
   apply(true);
